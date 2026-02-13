@@ -1,13 +1,35 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.ArrayList;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class MainArrayListNombre {
+    public static void main(String[] args) {
+        ArrayList<String> nombres = new ArrayList<>();
+
+        //  Añadir
+        nombres.add("Ana");
+        nombres.add("Carlos");
+        nombres.add("Jose");
+        nombres.add("PAco");
+
+        System.out.println("--- Lista inicial ---");
+        mostrarLista(nombres);
+
+        // Eliminar
+        nombres.remove("Carlos");
+
+        System.out.println("\n--- Después de eliminar a 'Carlos' ---");
+
+        //Mostraros
+        mostrarLista(nombres);
+    }
+
+
+    public static void mostrarLista(ArrayList<String> lista) {
+        if (lista.isEmpty()) {
+            System.out.println("La lista está vacía.");
+        } else {
+            for (String nombre : lista) {
+                System.out.println("- " + nombre);
+            }
+        }
+    }
 }
